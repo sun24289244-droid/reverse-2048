@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>反 2048</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./i18n.js" defer></script>
+  <script src="./game.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <section id="home" class="home">
+      <div class="eyebrow"><span class="mark">½</span> PUZZLE LAB</div>
+      <div class="art" aria-hidden="true"><span>2048</span><span>1024</span><span>512</span><span>1/2</span></div>
+      <h1 data-i18n="title">反 2048</h1>
+      <p class="lead" data-i18n="lead">滑動棋盤，讓相同數字合併成一半。兩個 1/2 合併後消失。</p>
+      <div class="home-actions">
+        <button id="start" class="primary" data-i18n="start">開始</button>
+        <button id="custom-toggle" aria-expanded="false" aria-controls="custom" data-i18n="custom">自訂</button>
+      </div>
+      <div class="home-options">
+        <button id="ach-toggle" aria-expanded="false" aria-controls="achievements" data-i18n="achievements">成就</button>
+        <button id="lang-toggle" aria-expanded="false" aria-controls="languages">Language</button>
+      </div>
+      <section id="achievements" class="custom" hidden>
+        <h2 data-i18n="achievements">成就</h2>
+        <div class="achievement"><strong data-i18n="achievementName">消失的1/2</strong><p data-i18n="achievementCondition">讓兩個1/2合併</p><span id="achievement-state"></span></div>
+        <div class="achievement"><strong data-i18n="emptyName">空</strong><p data-i18n="emptyCondition">棋盤清空</p><span id="empty-state"></span></div>
+      </section>
+      <section id="languages" class="custom" hidden>
+        <h2>Language</h2>
+        <div class="choices language-choices"><button data-lang="zh-Hant">中文</button><button data-lang="ja">日本語</button><button data-lang="en">English</button></div>
+      </section>
+      <section id="custom" class="custom" hidden>
+        <h2 data-i18n="customGame">自訂遊戲</h2>
+        <fieldset><legend data-i18n="boardSize">棋盤大小</legend>
+          <div class="choices" id="sizes">
+            <label><input type="radio" name="size" value="4" checked><span>4 × 4</span></label>
+            <label><input type="radio" name="size" value="6"><span>6 × 6</span></label>
+            <label><input type="radio" name="size" value="8"><span>8 × 8</span></label>
+            <label><input type="radio" name="size" value="10"><span>10 × 10</span></label>
+            <label><input type="radio" name="size" value="12"><span>12 × 12</span></label>
+          </div>
+        </fieldset>
+        <label class="select-label" for="max-tile" data-i18n="initial">起始方塊數字</label>
+        <select id="max-tile"></select>
+        <button id="custom-start" class="primary" data-i18n="customStart">用此設定開始</button>
+      </section>
+      <p class="home-note" data-i18n="controls">電腦使用 WASD 或方向鍵，手機在棋盤上滑動。</p>
+    </section>
+    <section id="game" class="game" hidden>
+      <header class="game-header"><div><div class="eyebrow"><span class="mark">½</span> PUZZLE LAB</div><h1 data-i18n="title">反 2048</h1></div><button id="menu" data-i18n="home">首頁</button></header>
+      <div class="toolbar">
+        <div class="stat"><span data-i18n="score">分數</span><strong id="score">0</strong></div>
+        <div class="stat"><span data-i18n="best">最佳</span><strong id="best">0</strong></div>
+        <div class="stat"><span data-i18n="next">下個方塊</span><strong id="next"></strong></div>
+      </div>
+      <div id="board" class="board" aria-label="遊戲棋盤"><div id="grid" class="grid"><div id="slots" class="slots" aria-hidden="true"></div><div id="tiles" class="tiles"></div></div></div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div class="actions"><button id="undo" data-i18n="undo">↶ 復原</button><button id="restart" class="primary" data-i18n="restart">重新開始</button></div>
+    </section>
+    <dialog id="fail" class="fail" aria-labelledby="fail-title" aria-describedby="fail-description">
+      <button id="fail-close" class="fail-icon" aria-label="關閉">×</button>
+      <h2 id="fail-title">FAIL</h2>
+      <p id="fail-description" data-i18n="failDescription">棋盤已經無法繼續移動。</p>
+      <button id="fail-restart" class="primary" data-i18n="restart">重新開始</button>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </main>
+</body>
+</html>
